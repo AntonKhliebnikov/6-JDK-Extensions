@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36" version="29.2.1">
+  <diagram id="diagram-1" name="Throwable Inheritance">
+    <mxGraphModel dx="1281" dy="562" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="nThrowable" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeColor=#000000;fillColor=#1E88E5;fontColor=#000000;" value="Throwable" vertex="1">
+          <mxGeometry height="80" width="120" x="480" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="nError" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeColor=#000000;fillColor=#1B9E3C;fontColor=#000000;" value="Error&lt;div&gt;(OutOfMemoryError, NoClassDefFoundError, StackOverflowError ...)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="84" width="200" x="240" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="nException" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeColor=#000000;fillColor=#FF4D4D;fontColor=#000000;" value="Exception" vertex="1">
+          <mxGeometry height="84" width="200" x="640" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="nRuntime" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeColor=#000000;fillColor=#1B9E3C;fontColor=#000000;" value="RuntimeException&lt;div&gt;(&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237));&quot;&gt;IllegalArgumentException,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237));&quot;&gt;IndexOutOfBoundsException,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237));&quot;&gt;ArrayIndexOutOfBoundsException ...&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237));&quot;&gt;)&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="480" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="nIO" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeColor=#000000;fillColor=#FF4D4D;fontColor=#000000;" value="Other exceptions&lt;div&gt;(IOException,&amp;nbsp;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237));&quot;&gt;FileNotFoundException,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;ParseException ...&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237));&quot;&gt;&amp;nbsp;)&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="800" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="legendUnchecked" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeColor=#000000;fillColor=#1B9E3C;fontColor=#FFFFFF;" value="unchecked" vertex="1">
+          <mxGeometry height="44" width="140" x="930" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="legendChecked" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeColor=#000000;fillColor=#FF4D4D;fontColor=#FFFFFF;" value="checked" vertex="1">
+          <mxGeometry height="44" width="140" x="930" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="jMain" parent="1" style="shape=ellipse;perimeter=ellipsePerimeter;opacity=0;strokeOpacity=0;fillOpacity=0;" value="" vertex="1">
+          <mxGeometry height="10" width="10" x="540" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="jError" parent="1" style="shape=ellipse;perimeter=ellipsePerimeter;opacity=0;strokeOpacity=0;fillOpacity=0;" value="" vertex="1">
+          <mxGeometry height="10" width="10" x="320" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="jEx" parent="1" style="shape=ellipse;perimeter=ellipsePerimeter;opacity=0;strokeOpacity=0;fillOpacity=0;" value="" vertex="1">
+          <mxGeometry height="10" width="10" x="760" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="jIO" parent="1" style="shape=ellipse;perimeter=ellipsePerimeter;opacity=0;strokeOpacity=0;fillOpacity=0;" value="" vertex="1">
+          <mxGeometry height="10" width="10" x="910" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="KU-EN6qOBbNf53Vn5jfZ-6" edge="1" parent="1" source="nError" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="nThrowable" value="Extends">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="540" y="290" as="sourcePoint" />
+            <mxPoint x="700" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KU-EN6qOBbNf53Vn5jfZ-7" edge="1" parent="1" source="nException" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="nThrowable" value="Extends">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="540" y="290" as="sourcePoint" />
+            <mxPoint x="700" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KU-EN6qOBbNf53Vn5jfZ-11" edge="1" parent="1" source="nRuntime" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="nException" value="Extends">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="330" y="350" as="sourcePoint" />
+            <mxPoint x="440" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KU-EN6qOBbNf53Vn5jfZ-12" edge="1" parent="1" source="nIO" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="nException" value="Extends">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="450" y="290" as="sourcePoint" />
+            <mxPoint x="610" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
