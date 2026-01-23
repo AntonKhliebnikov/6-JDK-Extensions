@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36" version="29.3.0">
+  <diagram id="race-stages-6-equal" name="Race">
+    <mxGraphModel dx="1281" dy="562" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=18;" value="RACE" vertex="1">
+          <mxGeometry height="40" width="1089" x="40" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=10;fontSize=12;overflow=hidden;" value="1) Подготовка&#xa;• Thread.sleep(...)&#xa;• ThreadLocalRandom&#xa;(случайное время)" vertex="1">
+          <mxGeometry height="200" width="170" x="40" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=10;fontSize=12;overflow=hidden;fillColor=#fff2cc;" value="2) Старт (одновременно)&lt;br&gt;• CountDownLatch&lt;div&gt;  - countDown()&lt;br&gt;  - await()&lt;br&gt;• CyclicBarrier(startBarrier)&lt;br&gt;  - await()&lt;br&gt;  - barrierAction:&lt;br&gt;    raceStartTime.set(...)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="200" width="170" x="220" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=10;fontSize=12;overflow=hidden;" value="3) Дорога #1&#xa;• Thread.sleep(...)&#xa;• Случайное время" vertex="1">
+          <mxGeometry height="200" width="170" x="400" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=10;fontSize=12;overflow=hidden;fillColor=#d5e8d4;" value="4) Тоннель (max 3)&lt;br&gt;• Semaphore(3)&lt;br&gt;  - acquire()&lt;br&gt;  - release()&lt;br&gt;• Thread.sleep(...)" vertex="1">
+          <mxGeometry height="200" width="170" x="580" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=10;fontSize=12;overflow=hidden;" value="5) Дорога #2&#xa;• Thread.sleep(...)&#xa;• Случайное время" vertex="1">
+          <mxGeometry height="200" width="170" x="760" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=10;fontSize=12;overflow=hidden;fillColor=#dae8fc;" value="6) Финиш&lt;br&gt;• total = now -&lt;br&gt;  raceStartTime.get()&lt;br&gt;• raceResults.put(...)&lt;br&gt;  (ConcurrentHashMap)&lt;br&gt;• finishLatch.countDown()&lt;br&gt;• main: finishLatch.await()" vertex="1">
+          <mxGeometry height="200" width="170" x="940" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="s1" style="endArrow=block;html=1;" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="s2" style="endArrow=block;html=1;" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" edge="1" parent="1" source="s3" style="endArrow=block;html=1;" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e45" edge="1" parent="1" source="s4" style="endArrow=block;html=1;" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e56" edge="1" parent="1" source="s5" style="endArrow=block;html=1;" target="s6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

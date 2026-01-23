@@ -12,7 +12,7 @@ public class Race {
 
     public static void main(String[] args) throws InterruptedException {
         int carsCount = 10;
-        CountDownLatch preparationLatch = new CountDownLatch(carsCount);
+        CountDownLatch allPreparedLatch = new CountDownLatch(carsCount);
         CyclicBarrier startBarrier = new CyclicBarrier(carsCount, () -> {
             raceStartTime.set(System.nanoTime());
             System.out.println("\n=== START OF THE RACE!!! ===\n");
@@ -27,7 +27,7 @@ public class Race {
             Thread carThread = new Thread(
                     new Car(
                             carName,
-                            preparationLatch,
+                            allPreparedLatch,
                             startBarrier,
                             tunnelSemaphore,
                             finishLatch,
@@ -61,7 +61,7 @@ public class Race {
 
     private static class Car implements Runnable {
         private final String name;
-        private final CountDownLatch preparationLatch;
+        private final CountDownLatch allPreparedLatch;
         private final CyclicBarrier startBarrier;
         private final Semaphore tunnelSemaphore;
         private final CountDownLatch finishLatch;
@@ -69,13 +69,13 @@ public class Race {
 
         public Car(
                 String name,
-                CountDownLatch preparationLatch,
+                CountDownLatch allPreparedLatch,
                 CyclicBarrier startBarrier,
                 Semaphore tunnelSemaphore,
                 CountDownLatch finishLatch,
                 Map<String, Long> raceResults) {
             this.name = name;
-            this.preparationLatch = preparationLatch;
+            this.allPreparedLatch = allPreparedLatch;
             this.startBarrier = startBarrier;
             this.tunnelSemaphore = tunnelSemaphore;
             this.finishLatch = finishLatch;
@@ -86,7 +86,7 @@ public class Race {
         public void run() {
             try {
                 prepare();
-                preparationLatch.countDown();
+                allPreparedLatch.countDown();
                 startBarrier.await();
                 driveRoad("first section of a regular road");
                 driveTunnel();
@@ -119,7 +119,7 @@ public class Race {
             System.out.println(name + " has arrived at the tunnel and is awaiting permission to enter...");
             tunnelSemaphore.acquire();
             try {
-                int tunnelMs = randomMs(800, 3000);
+                int tunnelMs = randomMs(500, 1000);
                 System.out.println(name + " moves in the tunnel: " + tunnelMs + " ms (places occupied: " +
                         (3 - tunnelSemaphore.availablePermits()) + "/3)");
                 Thread.sleep(tunnelMs);
@@ -129,8 +129,8 @@ public class Race {
             }
         }
 
-        private int randomMs(int minInclusive, int maxInclusive) {
-            return ThreadLocalRandom.current().nextInt(minInclusive, maxInclusive + 1);
+        private int randomMs(int min, int max) {
+            return ThreadLocalRandom.current().nextInt(min, max);
         }
     }
 }

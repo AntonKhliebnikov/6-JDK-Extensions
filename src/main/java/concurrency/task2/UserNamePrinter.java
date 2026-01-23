@@ -10,7 +10,7 @@ public class UserNamePrinter {
                 "Anton", "Polya", "Kris", "Max", "Karina"
         );
 
-        int index = readIndexFromConsole(names.size());
+        int index = readIndex(names.size());
 
         ExecutorService executorService = Executors.newSingleThreadExecutor();
 
@@ -43,7 +43,7 @@ public class UserNamePrinter {
 
     }
 
-    private static int readIndexFromConsole(int size) {
+    private static int readIndex(int size) {
         try (Scanner scanner = new Scanner(System.in)) {
             while (true) {
                 System.out.println("Enter user number (from 0 to " + (size - 1) + "): ");
